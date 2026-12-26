@@ -7,6 +7,7 @@ import 'package:cockpit/app/cockpit/domain/entities/file_view.dart';
 import 'package:cockpit/app/cockpit/domain/entities/http_document.dart';
 import 'package:cockpit/app/cockpit/domain/entities/http_response_result.dart';
 import 'package:cockpit/app/cockpit/domain/services/http_environment_catalog.dart';
+import 'package:cockpit/app/cockpit/domain/services/http_faker.dart';
 import 'package:cockpit/app/cockpit/domain/services/http_curl.dart';
 import 'package:cockpit/app/cockpit/domain/services/http_script_session.dart';
 import 'package:cockpit/app/cockpit/domain/services/http_code_navigation.dart';
@@ -336,6 +337,7 @@ class _HttpRequestViewState extends State<HttpRequestView> {
     if (slot == null && _plainCompletionOffset == null) return const [];
     final requestIndex = _doc.requestIndexAtLine(_cursorLine);
     final names = <String>{
+      ...HttpFaker.generators.keys,
       ..._catalog.valuesFor(widget.session.httpEnvironment).keys,
       ...HttpScriptSession.shared.globals.keys,
       ..._doc.variables.keys,
@@ -624,6 +626,9 @@ class _HttpRequestViewState extends State<HttpRequestView> {
   }
 
   Widget _variablePopover(String name, int displayOffset) {
+    if (HttpFaker.generators.containsKey(name)) {
+      return HttpFakerDocumentation(name: name);
+    }
     final tr = context.t.cockpit.httpView;
     final environmentName = widget.session.httpEnvironment;
     final overrides = _view.runtimeValuesFor(environmentName);

@@ -44,6 +44,8 @@ hooks:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  faker: ^2.2.0
+  uuid: ^4.6.0
   flutter:
     sdk: flutter
 
@@ -240,10 +242,8 @@ dependencies:
   # sem binário Windows na 0.1.0 (open() lança "Unsupported platform").
   anaki_ladybug: ^0.1.0
   # Grafeo: grafo EMBARCADO em arquivo (Rust puro, sem schema, Cypher), mesma
-  # tab `.cyq`/CLI. macOS/Linux/Windows. Dependência por caminho enquanto o
-  # pacote não sai no pub.dev (aguarda OK do Jacob); depois vira `^0.1.0`.
-  anaki_grafeo:
-    path: /Users/jacob/Projects/anakiORM/packages/anaki_grafeo
+  # tab `.cyq`/CLI. macOS/Linux/Windows.
+  anaki_grafeo: ^0.1.0
 
   # Plano 54 — túnel SSH opcional por conexão de banco. Dart puro de propósito
   # (decisão C): o binário `ssh` só *provavelmente* existe no Windows (Feature
