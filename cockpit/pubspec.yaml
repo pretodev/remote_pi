@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.1.30+128
+version: 2.1.32+130
 
 environment:
   sdk: ^3.12.0
@@ -238,9 +238,6 @@ dependencies:
   # como linhas-mapa (`typedCodec: false` → nós/relacionamentos como mapas
   # marcados `{"$type":"node",…}`, JSON-friendly pro grid e pra CLI).
   anaki_neo4j: ^0.1.0
-  # LadybugDB (fork do Kuzu): grafo EMBARCADO em arquivo, Cypher. macOS/Linux;
-  # sem binário Windows na 0.1.0 (open() lança "Unsupported platform").
-  anaki_ladybug: ^0.1.0
   # Grafeo: grafo EMBARCADO em arquivo (Rust puro, sem schema, Cypher), mesma
   # tab `.cyq`/CLI. macOS/Linux/Windows.
   anaki_grafeo: ^0.1.0
